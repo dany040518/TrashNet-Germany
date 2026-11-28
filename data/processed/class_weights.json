@@ -1,7 +1,7 @@
 {
   "mapping_version": "1.0.0",
-  "manifest_scope": "full_merged_manifest_not_train_only",
-  "training_split_verified": false,
+  "manifest_scope": "verified_training_manifest",
+  "training_split_verified": true,
   "total_samples": 0,
   "num_classes": 5,
   "beta": 0.999,
@@ -33,7 +33,7 @@
   },
   "notes": [
     "Weights are null for classes with no examples; weights cannot replace missing class data.",
-    "Weights were computed from an unsplit manifest and are not train-only; recompute from a verified training manifest before model fitting."
+    "Weights use only rows in the verified training manifest."
   ],
-  "manifest": "data/processed/merged_manifest.csv"
+  "manifest": "data/processed/train_manifest.csv"
 }

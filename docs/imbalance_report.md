@@ -42,7 +42,7 @@ Class-weight formulas and machine-readable values are in `data/processed/class_w
 | `ALTGLAS` | 0 | not estimable | not estimable |
 
 
-No augmentation was generated. The required train-only input `data/processed/train_manifest.csv` is not present. Create this partition after a leakage-safe split, include a `split` column containing only `train`/`training`, then rerun the mitigation script. Validation and test records are never read by this augmentation stage.
+Training-only input: `data/processed/train_manifest.csv` (verified `split=train`). Requested target was `ceil(largest_train_class × 0.500)`, capped so each original contributes at most 3 augmented variants. Generated 0 variants; final training counts: `{"GELBER_SACK": 0, "PAPIER": 0, "RESTMUELL": 0, "BIOABFALL": 0, "ALTGLAS": 0}`. Classes with no seed examples: `["GELBER_SACK", "PAPIER", "RESTMUELL", "BIOABFALL", "ALTGLAS"]`.
 
 Effective-number weighting uses `E_n = (1 - beta^n) / (1 - beta)` and raw weight `(1 - beta) / (1 - beta^n)` with beta `0.999000`; weights are normalized to mean 1 over classes with samples. Inverse-frequency weights use `N / (K × N_c)`. A class with zero examples receives no weight (`null`); acquire/review examples rather than fabricating a class by duplication. Weights are marked train-only only when calculated from the verified training manifest. If calculated from the unsplit merged manifest, they are provisional and must be recomputed after splitting. The augmentation output, when generated, is a separate `train_augmented_manifest.csv`; image variants use deterministic flips, small rotations, brightness, contrast, or color changes, with no change to validation/test data.
 <!-- IMBALANCE MITIGATION END -->

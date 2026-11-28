@@ -209,8 +209,7 @@ def make_training_augmentations(
         )
         count = len(class_rows)
         if count == 0:
-            if requested_target > 0:
-                unseeded_classes.append(label)
+            unseeded_classes.append(label)
             capped_targets[label] = 0
             continue
         capacity = count * (1 + max_augment_per_image)
