@@ -1,0 +1,4 @@
+dataset,path,image_count,classes_original,class_count,formats,resolution_width_px,resolution_height_px,resolution_pixels,annotation_type
+taco,data/raw/taco,0,[],0,[],"{""min"": null, ""median"": null, ""max"": null}","{""min"": null, ""median"": null, ""max"": null}","{""min"": null, ""median"": null, ""max"": null}",COCO bounding boxes and segmentation
+trashnet,data/raw/trashnet,0,[],0,[],"{""min"": null, ""median"": null, ""max"": null}","{""min"": null, ""median"": null, ""max"": null}","{""min"": null, ""median"": null, ""max"": null}",single-label image classification (class directories)
+kaggle,data/raw/kaggle,0,[],0,[],"{""min"": null, ""median"": null, ""max"": null}","{""min"": null, ""median"": null, ""max"": null}","{""min"": null, ""median"": null, ""max"": null}",single-label image classification (class directories)
