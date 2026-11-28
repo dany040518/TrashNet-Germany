@@ -197,17 +197,18 @@ def difference_hash(path: Path) -> Optional[int]:
 def near_duplicate_pairs(
     paths: Sequence[Path], max_distance: int = 5, max_bucket_size: int = 250
 ) -> Tuple[List[Dict[str, object]], int]:
-    """Find close dHash pairs using four 16-bit locality-sensitive buckets."""
+    """Find close dHash pairs using disjoint locality-sensitive hash chunks."""
     hashes = {path: difference_hash(path) for path in paths}
     buckets: Dict[Tuple[int, int], List[Path]] = {}
+    chunk_count = max_distance + 1
+    chunk_width = 64 // chunk_count
     for path, value in hashes.items():
         if value is None:
             continue
-        for chunk_index in range(4):
-            shift = 48 - chunk_index * 16
-            buckets.setdefault((chunk_index, (value >> shift) & 0xFFFF), []).append(
-                path
-            )
+        for chunk_index in range(chunk_count):
+            shift = 64 - chunk_width * (chunk_index + 1)
+            chunk_value = (value >> shift) & ((1 << chunk_width) - 1)
+            buckets.setdefault((chunk_index, chunk_value), []).append(path)
 
     candidates: Set[Tuple[Path, Path]] = set()
     skipped_buckets = 0
@@ -356,7 +357,8 @@ def data_quality_audit(
         for digest, paths in exact_hashes.items()
         if len(paths) > 1
     ]
-    pairs, skipped_buckets = near_duplicate_pairs([path for _, path in files])
+    unique_content_paths = [Path(paths[0]) for paths in exact_hashes.values()]
+    pairs, skipped_buckets = near_duplicate_pairs(unique_content_paths)
     extreme_lighting = [
         {
             "dataset": row["dataset"],
