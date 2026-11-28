@@ -37,6 +37,9 @@ data/raw/
 data/processed/
 !data/README.md
 !data/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/merged_manifest.csv
 *.jpg
 *.JPG
 *.jpeg
