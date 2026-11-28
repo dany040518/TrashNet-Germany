@@ -1,0 +1,24 @@
+{
+  "image_count": 0,
+  "thresholds": {
+    "near_duplicate_dhash_hamming_distance_max": 5,
+    "near_duplicate_lsh_bucket_size_max": 250,
+    "taco_bbox_overlap_iou_min_exclusive": 0,
+    "extreme_lighting_mean_luminance": {
+      "under": 15,
+      "over": 240
+    },
+    "high_background_variance_border_pixels_min_exclusive": 2500
+  },
+  "corrupt_or_unreadable_files": [],
+  "exact_duplicate_groups": [],
+  "near_duplicate_pairs": [],
+  "near_duplicate_candidate_buckets_skipped": 0,
+  "extreme_lighting_images": [],
+  "high_background_variance_images": [],
+  "taco_multi_object": {
+    "images_with_multiple_annotations": [],
+    "images_with_multiple_categories": [],
+    "overlapping_bounding_boxes": []
+  }
+}

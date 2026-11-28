@@ -1,0 +1,74 @@
+[
+  {
+    "dataset": "taco",
+    "path": "data/raw/taco",
+    "image_count": 0,
+    "classes_original": [],
+    "class_count": 0,
+    "formats": [],
+    "resolution_width_px": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "resolution_height_px": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "resolution_pixels": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "annotation_type": "COCO bounding boxes and segmentation"
+  },
+  {
+    "dataset": "trashnet",
+    "path": "data/raw/trashnet",
+    "image_count": 0,
+    "classes_original": [],
+    "class_count": 0,
+    "formats": [],
+    "resolution_width_px": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "resolution_height_px": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "resolution_pixels": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "annotation_type": "single-label image classification (class directories)"
+  },
+  {
+    "dataset": "kaggle",
+    "path": "data/raw/kaggle",
+    "image_count": 0,
+    "classes_original": [],
+    "class_count": 0,
+    "formats": [],
+    "resolution_width_px": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "resolution_height_px": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "resolution_pixels": {
+      "min": null,
+      "median": null,
+      "max": null
+    },
+    "annotation_type": "single-label image classification (class directories)"
+  }
+]
