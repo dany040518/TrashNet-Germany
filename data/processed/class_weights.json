@@ -1,0 +1,39 @@
+{
+  "mapping_version": "1.0.0",
+  "manifest_scope": "verified_training_manifest",
+  "training_split_verified": true,
+  "total_samples": 0,
+  "num_classes": 5,
+  "beta": 0.999,
+  "counts": {
+    "GELBER_SACK": 0,
+    "PAPIER": 0,
+    "RESTMUELL": 0,
+    "BIOABFALL": 0,
+    "ALTGLAS": 0
+  },
+  "inverse_class_weights": {
+    "GELBER_SACK": null,
+    "PAPIER": null,
+    "RESTMUELL": null,
+    "BIOABFALL": null,
+    "ALTGLAS": null
+  },
+  "effective_number_weights_normalized_mean_1": {
+    "GELBER_SACK": null,
+    "PAPIER": null,
+    "RESTMUELL": null,
+    "BIOABFALL": null,
+    "ALTGLAS": null
+  },
+  "formulas": {
+    "inverse_class_weight": "N / (K * N_c)",
+    "effective_number_raw_weight": "(1 - beta) / (1 - beta ** N_c)",
+    "effective_number_normalization": "divide by mean over classes with N_c > 0"
+  },
+  "notes": [
+    "Weights are null for classes with no examples; weights cannot replace missing class data.",
+    "Weights use only rows in the verified training manifest."
+  ],
+  "manifest": "data/processed/train_manifest.csv"
+}
