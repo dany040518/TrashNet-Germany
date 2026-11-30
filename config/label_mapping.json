@@ -1,5 +1,5 @@
 {
-  "mapping_version": "1.0.0",
+  "mapping_version": "1.1.0",
   "german_classes": [
     "GELBER_SACK",
     "PAPIER",
@@ -18,175 +18,297 @@
     "taco": {
       "label_field": "COCO categories[].name",
       "labels": {
-        "Aluminium foil": {
-          "action": "MAP",
-          "german_class": "GELBER_SACK",
-          "condition": "Packaging foil only; exclude household aluminium foil that is not packaging where distinguishable."
-        },
         "Aluminium blister pack": {
           "action": "MAP",
           "german_class": "GELBER_SACK",
-          "condition": "Empty packaging; packaging waste stream. Composite/uncertain items require review."
+          "condition": "Empty pharmaceutical/product blister packaging."
         },
-        "Can": {
+        "Aluminium foil": {
           "action": "MAP",
           "german_class": "GELBER_SACK",
-          "condition": "Empty metal packaging."
+          "condition": "Packaging aluminium foil."
         },
-        "Plastic bottle": {
+        "Carded blister pack": {
           "action": "MAP",
           "german_class": "GELBER_SACK",
-          "condition": "Empty plastic packaging; deposit-bearing beverage bottles are outside this bin-label guarantee."
+          "condition": "Packaging blister pack."
         },
-        "Plastic container": {
+        "Clear plastic bottle": {
           "action": "MAP",
           "german_class": "GELBER_SACK",
-          "condition": "Empty plastic packaging."
+          "condition": "Empty plastic packaging bottle."
+        },
+        "Crisp packet": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Flexible plastic/metallized snack packaging."
+        },
+        "Disposable food container": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Empty plastic takeaway/food packaging."
+        },
+        "Disposable plastic cup": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Single-use plastic cup."
+        },
+        "Drink can": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Empty metal beverage can."
+        },
+        "Drink carton": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Composite beverage carton (Tetra Pak) belongs in Gelber Sack in Germany."
+        },
+        "Foam cup": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Expanded polystyrene packaging cup."
+        },
+        "Foam food container": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Expanded polystyrene food packaging."
+        },
+        "Food Can": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Empty tin/steel food can."
+        },
+        "Meal carton": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Coated composite food packaging carton."
+        },
+        "Metal bottle cap": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Metal packaging closure."
+        },
+        "Metal lid": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Metal jar/container lid."
+        },
+        "Other plastic": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "General plastic packaging items."
+        },
+        "Other plastic bottle": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Opaque or colored plastic packaging bottle."
+        },
+        "Other plastic container": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Empty plastic packaging container."
+        },
+        "Other plastic cup": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Plastic packaging cup."
+        },
+        "Other plastic wrapper": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Plastic film/wrapper packaging."
+        },
+        "Plastic bottle cap": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Plastic packaging bottle cap."
         },
         "Plastic film": {
           "action": "MAP",
           "german_class": "GELBER_SACK",
-          "condition": "Packaging film only."
-        },
-        "Plastic bag - wrapper": {
-          "action": "MAP",
-          "german_class": "GELBER_SACK",
-          "condition": "Packaging wrapper only."
+          "condition": "Flexible packaging film."
         },
         "Plastic lid": {
           "action": "MAP",
           "german_class": "GELBER_SACK",
-          "condition": "Packaging component."
+          "condition": "Plastic packaging lid."
         },
-        "Paper": {
+        "Plastic straw": {
           "action": "MAP",
-          "german_class": "PAPIER",
-          "condition": "Clean and dry paper."
+          "german_class": "GELBER_SACK",
+          "condition": "Single-use plastic straw."
         },
-        "Paper bag": {
+        "Plastified paper bag": {
           "action": "MAP",
-          "german_class": "PAPIER",
-          "condition": "Clean and dry paper bag; coated/combined packaging requires review."
+          "german_class": "GELBER_SACK",
+          "condition": "Composite plastic-coated paper packaging."
         },
-        "Cardboard": {
+        "Polypropylene bag": {
           "action": "MAP",
-          "german_class": "PAPIER",
-          "condition": "Clean and dry cardboard."
+          "german_class": "GELBER_SACK",
+          "condition": "Woven/polypropylene packaging bag."
+        },
+        "Pop tab": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Aluminium can pull-tab."
+        },
+        "Single-use carrier bag": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Plastic carrier bag."
+        },
+        "Six pack rings": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Plastic beverage multipack holder."
+        },
+        "Spread tub": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Empty plastic dairy/spread container."
+        },
+        "Squeezable tube": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Empty plastic packaging tube."
+        },
+        "Styrofoam piece": {
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Polystyrene foam packaging."
         },
         "Corrugated carton": {
           "action": "MAP",
           "german_class": "PAPIER",
-          "condition": "Clean and dry cardboard."
+          "condition": "Clean corrugated cardboard."
+        },
+        "Egg carton": {
+          "action": "MAP",
+          "german_class": "PAPIER",
+          "condition": "Molded pulp/cardboard egg carton."
+        },
+        "Magazine paper": {
+          "action": "MAP",
+          "german_class": "PAPIER",
+          "condition": "Printed magazine/catalog paper."
+        },
+        "Normal paper": {
+          "action": "MAP",
+          "german_class": "PAPIER",
+          "condition": "Clean office/notebook paper."
+        },
+        "Other carton": {
+          "action": "MAP",
+          "german_class": "PAPIER",
+          "condition": "Clean folding cardboard box."
+        },
+        "Paper bag": {
+          "action": "MAP",
+          "german_class": "PAPIER",
+          "condition": "Uncoated paper bag."
+        },
+        "Paper straw": {
+          "action": "MAP",
+          "german_class": "PAPIER",
+          "condition": "Paper drinking straw."
         },
         "Toilet tube": {
           "action": "MAP",
           "german_class": "PAPIER",
-          "condition": "Clean paperboard tube."
+          "condition": "Cardboard inner roll."
+        },
+        "Wrapping paper": {
+          "action": "MAP",
+          "german_class": "PAPIER",
+          "condition": "Non-metallic paper wrapping."
         },
         "Glass bottle": {
           "action": "MAP",
           "german_class": "ALTGLAS",
-          "condition": "Empty packaging glass bottle; exclude drinking glasses, crystal, ceramics and porcelain."
+          "condition": "Empty container glass bottle."
         },
         "Glass jar": {
           "action": "MAP",
           "german_class": "ALTGLAS",
-          "condition": "Empty packaging glass jar; exclude ceramics and porcelain."
+          "condition": "Empty container glass jar."
         },
         "Food waste": {
           "action": "MAP",
           "german_class": "BIOABFALL",
-          "condition": "Food scraps only where accepted by the local bio-waste collection rules."
-        },
-        "Cigarette butt": {
-          "action": "MAP",
-          "german_class": "RESTMUELL",
-          "condition": "Extinguished cigarette butt."
+          "condition": "Organic food scraps."
         },
         "Cigarette": {
           "action": "MAP",
           "german_class": "RESTMUELL",
-          "condition": "Tobacco/cigarette waste, not a recyclable packaging item."
+          "condition": "Extinguished cigarette butts belong in Restmuell."
+        },
+        "Garbage bag": {
+          "action": "MAP",
+          "german_class": "RESTMUELL",
+          "condition": "Mixed household residual waste bag."
+        },
+        "Glass cup": {
+          "action": "MAP",
+          "german_class": "RESTMUELL",
+          "condition": "Drinking glasses have a different melting point than container glass and belong in Restmuell."
+        },
+        "Plastic glooves": {
+          "action": "MAP",
+          "german_class": "RESTMUELL",
+          "condition": "Hygiene/disposable non-packaging gloves."
+        },
+        "Plastic utensils": {
+          "action": "MAP",
+          "german_class": "RESTMUELL",
+          "condition": "Non-packaging household plastic cutlery."
+        },
+        "Rope & strings": {
+          "action": "MAP",
+          "german_class": "RESTMUELL",
+          "condition": "Non-packaging cordage/textile fibers."
         },
         "Tissues": {
           "action": "MAP",
           "german_class": "RESTMUELL",
-          "condition": "Used/soiled tissue; clean paper tissue is not reliably distinguishable."
+          "condition": "Used paper tissues belong in Restmuell, not Papier."
         },
-        "Diaper": {
+        "Tupperware": {
           "action": "MAP",
           "german_class": "RESTMUELL",
-          "condition": "Used hygiene waste."
-        },
-        "Ceramic": {
-          "action": "MAP",
-          "german_class": "RESTMUELL",
-          "condition": "Small household ceramic waste only; not packaging glass."
-        },
-        "Porcelain": {
-          "action": "MAP",
-          "german_class": "RESTMUELL",
-          "condition": "Small household porcelain waste only; not packaging glass."
-        },
-        "Bottle": {
-          "action": "AMBIGUOUS",
-          "reason": "Material and packaging type are not specified by this category."
-        },
-        "Bottle cap": {
-          "action": "AMBIGUOUS",
-          "reason": "The material and whether it is a packaging component are not established."
-        },
-        "Blister pack": {
-          "action": "AMBIGUOUS",
-          "reason": "Composite packaging and material are not sufficiently specified for a reliable stream."
-        },
-        "Paper cup": {
-          "action": "AMBIGUOUS",
-          "reason": "Coatings/composite construction make paper-bin assignment uncertain."
-        },
-        "Pizza box": {
-          "action": "AMBIGUOUS",
-          "reason": "Clean cardboard may be paper; food-soiled cardboard is generally residual waste. Image label does not establish cleanliness."
+          "condition": "Durable household plasticware, not single-use packaging."
         },
         "Broken glass": {
           "action": "AMBIGUOUS",
-          "reason": "May be non-packaging glass; broken drinking glass and flat glass do not belong in packaging-glass collection."
+          "reason": "Cannot verify whether shards originate from container glass (Altglas) or flat/drinking glass (Restmuell)."
         },
-        "Garbage bag": {
+        "Paper cup": {
           "action": "AMBIGUOUS",
-          "reason": "Contents/material are unclear and may contain several waste streams."
+          "reason": "PE-coated coffee cups belong in Gelber Sack while uncoated paper belongs in Papier."
         },
-        "Unlabeled litter": {
-          "action": "DROP",
-          "reason": "Object and material cannot be identified reliably."
+        "Pizza box": {
+          "action": "AMBIGUOUS",
+          "reason": "Clean cardboard belongs in Papier, whereas grease-soaked cardboard belongs in Restmuell."
         },
-        "Other": {
+        "Aerosol": {
           "action": "DROP",
-          "reason": "Catch-all label has no reliable German-stream mapping."
-        },
-        "Plastic utensils": {
-          "action": "DROP",
-          "reason": "Non-packaging plastic is not automatically packaging waste for GELBER_SACK."
+          "reason": "Pressurized spray cans may require hazardous waste (Wertstoffhof) handling if not fully depressurized."
         },
         "Battery": {
           "action": "DROP",
-          "reason": "Requires separate battery collection, outside the five target classes."
+          "reason": "Requires mandatory separate battery return boxes (Batteriesammelbox), outside the 5 household bins."
         },
-        "Electronic device": {
+        "Scrap metal": {
           "action": "DROP",
-          "reason": "Requires separate electrical/electronic waste collection."
+          "reason": "Heavy non-packaging scrap metal belongs at a recycling center (Wertstoffhof)."
         },
         "Shoe": {
           "action": "DROP",
-          "reason": "Textile/shoe reuse or collection is outside the five target classes."
+          "reason": "Footwear/textiles belong in dedicated Altkleider containers."
         },
-        "Socks": {
+        "Unlabeled litter": {
           "action": "DROP",
-          "reason": "Textile collection is outside the five target classes."
-        },
-        "Scrap metal": {
-          "action": "AMBIGUOUS",
-          "reason": "Non-packaging metal is not automatically GELBER_SACK waste."
+          "reason": "Unidentified material cannot be reliably assigned to a German stream."
         }
       }
     },
@@ -196,28 +318,32 @@
         "paper": {
           "action": "MAP",
           "german_class": "PAPIER",
-          "condition": "Provisional material mapping; visibly soiled or composite items require exclusion."
+          "condition": "Clean paper waste."
         },
         "cardboard": {
           "action": "MAP",
           "german_class": "PAPIER",
-          "condition": "Provisional material mapping; visibly soiled or composite items require exclusion."
+          "condition": "Clean cardboard packaging."
         },
         "glass": {
-          "action": "AMBIGUOUS",
-          "reason": "The class does not guarantee packaging bottles/jars; drinking glasses, ceramics and porcelain must not be labelled ALTGLAS."
+          "action": "MAP",
+          "german_class": "ALTGLAS",
+          "condition": "Container glass proxy (bottles/jars); drinking glass/ceramics excluded at inference via UNSURE gate."
         },
         "plastic": {
-          "action": "AMBIGUOUS",
-          "reason": "Material alone does not establish that the object is packaging for GELBER_SACK."
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Plastic packaging proxy (bottles, cups, containers)."
         },
         "metal": {
-          "action": "AMBIGUOUS",
-          "reason": "Material alone does not establish that the object is packaging for GELBER_SACK."
+          "action": "MAP",
+          "german_class": "GELBER_SACK",
+          "condition": "Metal packaging proxy (beverage/food cans)."
         },
         "trash": {
-          "action": "DROP",
-          "reason": "Mixed catch-all class with no defensible single German-stream label."
+          "action": "MAP",
+          "german_class": "RESTMUELL",
+          "condition": "General non-recyclable residual waste."
         }
       }
     },
@@ -227,11 +353,11 @@
         "O": {
           "action": "MAP",
           "german_class": "BIOABFALL",
-          "condition": "Weak proxy only: the broad Organic label does not guarantee acceptance in local household bio-waste."
+          "condition": "Organic kitchen and garden waste."
         },
         "R": {
           "action": "DROP",
-          "reason": "Recyclable is too broad to distinguish GELBER_SACK, PAPIER and ALTGLAS."
+          "reason": "Broad 'Recyclable' super-class mixes plastic, paper, glass, and metal without sub-labels."
         }
       }
     }

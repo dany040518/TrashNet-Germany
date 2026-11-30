@@ -1,65 +1,48 @@
-# Final mapped class distribution and imbalance
+# Post-mapping class distribution and imbalance
 
-The completed distribution is computed from
-[`data/processed/merged_manifest.csv`](../data/processed/merged_manifest.csv)
-after applying the rules in [`label_mapping_rules.md`](label_mapping_rules.md).
-The manifest contains 15,016 mapped images from the three sources.
+Generated from `data/processed/merged_manifest.csv` by `python3 src/data/analyze_imbalance.py`.
+Mapping decisions are defined in [`label_mapping_rules.md`](label_mapping_rules.md); only `MAP` labels enter this manifest.
 
 ## Distribution
 
-| German class | Count | Share | TACO | TrashNet | Kaggle |
+Total mapped images: **17189**. The IR is defined as `N_max / N_min` over the five target classes; it is undefined when `N_min = 0`.
+
+| German class | Count | Share (%) | TACO | TrashNet | Kaggle |
 |---|---:|---:|---:|---:|---:|
-| `BIOABFALL` | 13,457 | 89.62% | 5 | 0 | 13,452 |
-| `PAPIER` | 952 | 6.34% | 62 | 890 | 0 |
-| `GELBER_SACK` | 372 | 2.48% | 372 | 0 | 0 |
-| `RESTMUELL` | 163 | 1.09% | 163 | 0 | 0 |
-| `ALTGLAS` | 72 | 0.48% | 72 | 0 | 0 |
-| **Total** | **15,016** | **100.01%*** | **674** | **890** | **13,452** |
+| `GELBER_SACK` | 1969 | 11.46 | 1152 | 817 | 0 |
+| `PAPIER` | 1026 | 5.97 | 136 | 890 | 0 |
+| `RESTMUELL` | 218 | 1.27 | 86 | 132 | 0 |
+| `BIOABFALL` | 13454 | 78.27 | 2 | 0 | 13452 |
+| `ALTGLAS` | 522 | 3.04 | 57 | 465 | 0 |
 
-*Displayed shares are independently rounded to two decimal places.
+Source totals: TACO **1433**, TrashNet **2304**, Kaggle **13452**.
 
-![Final post-mapping German class distribution](images/post_mapping_class_distribution.png)
+![Post-mapping German class distribution](images/post_mapping_class_distribution.png)
 
-The imbalance ratio is `N_max / N_min = 13,457 / 72 = 186.90`. `BIOABFALL`
-dominates because the Kaggle `O` source class contributes 13,452 examples and
-is used as a broad organic proxy. This source-label limitation is documented
-in the mapping rules; the distribution does not imply that every image is
-accepted in every municipality's bio-waste collection.
+## Imbalance diagnosis
 
-## Training weights
+- **Imbalance ratio:** 61.716
+- **BIOABFALL:** 13454 records (78.27%); 100.00% of the largest class count.
+- **Assessment:** All five classes have examples. The largest-to-smallest class count ratio is 61.716; assess per-source and per-group splits before choosing a training-only mitigation target.
 
-The weights in
-[`data/processed/class_weights.json`](../data/processed/class_weights.json)
-were calculated from the verified 10,510-row training split, not from
-validation or test data. Inverse-frequency weights use
-`N / (K × N_c)`; effective-number weights use beta `0.999` and are normalized
-to mean 1 across classes.
+A zero count is a data-coverage gap, not a valid basis for a finite IR. Class weights cannot create missing visual examples. Any oversampling or augmentation must be applied only after a leakage-safe train/validation/test split and only to training records; see the mitigation section added by `src/data/imbalance_mitigation.py`.
 
-| Class | Train count | Inverse-frequency weight | Effective-number weight |
+<!-- IMBALANCE MITIGATION START -->
+
+## Mitigation: weights and train-only augmentation
+
+Class-weight formulas and machine-readable values are in `data/processed/class_weights.json`.
+
+| Class | Train/manifest count | Inverse-frequency weight | Effective-number weight |
 |---|---:|---:|---:|
-| `GELBER_SACK` | 260 | 8.0846153846 | 0.5869219775 |
-| `PAPIER` | 666 | 3.1561561562 | 0.2763784971 |
-| `RESTMUELL` | 114 | 18.4385964912 | 1.2471478041 |
-| `BIOABFALL` | 9,420 | 0.2231422505 | 0.1344445729 |
-| `ALTGLAS` | 50 | 42.0400000000 | 2.7551071484 |
+| `GELBER_SACK` | 1378 | 1.746299 | 0.456601 |
+| `PAPIER` | 718 | 3.351532 | 0.666564 |
+| `RESTMUELL` | 152 | 15.831579 | 2.421227 |
+| `BIOABFALL` | 9418 | 0.255511 | 0.341607 |
+| `ALTGLAS` | 366 | 6.574863 | 1.114001 |
 
-## Train-only oversampling and augmentation
 
-The original training split contains 10,510 images. Deterministic
-train-only oversampling adds 3,270 augmented variants, producing **13,780
-training images**. No validation or test rows are included in this operation.
-The cap of three generated variants per original bounds each minority class;
-the largest class remains unchanged.
+Training-only input: `data/processed/train_manifest.csv` (verified `split=train`). Requested target was `ceil(largest_train_class × 0.500)`, capped so each original contributes at most 3 augmented variants. Generated 7039 variants; final training counts: `{"GELBER_SACK": 4709, "PAPIER": 2872, "RESTMUELL": 608, "BIOABFALL": 9418, "ALTGLAS": 1464}`. Classes with no seed examples: `[]`.
 
-| Class | Original train rows | Final train rows |
-|---|---:|---:|
-| `GELBER_SACK` | 260 | 1,040 |
-| `PAPIER` | 666 | 2,664 |
-| `RESTMUELL` | 114 | 456 |
-| `BIOABFALL` | 9,420 | 9,420 |
-| `ALTGLAS` | 50 | 200 |
-| **Total** | **10,510** | **13,780** |
-
-The augmentation examples are shown in
-[`augmentation_grid.png`](images/augmentation_grid.png). Validation and test
-data remain unchanged and use deterministic evaluation transforms.
+Effective-number weighting uses `E_n = (1 - beta^n) / (1 - beta)` and raw weight `(1 - beta) / (1 - beta^n)` with beta `0.999000`; weights are normalized to mean 1 over classes with samples. Inverse-frequency weights use `N / (K × N_c)`. A class with zero examples receives no weight (`null`); acquire/review examples rather than fabricating a class by duplication. Weights are marked train-only only when calculated from the verified training manifest. If calculated from the unsplit merged manifest, they are provisional and must be recomputed after splitting. The augmentation output, when generated, is a separate `train_augmented_manifest.csv`; image variants use deterministic flips, small rotations, brightness, contrast, or color changes, with no change to validation/test data.
+<!-- IMBALANCE MITIGATION END -->
