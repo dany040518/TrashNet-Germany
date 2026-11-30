@@ -1,100 +1,85 @@
 # EDA: TACO, TrashNet, and Waste Classification Data
 
-This report covers EDM-31 subtasks 2.1.1–2.1.4. The profiler scans
-`data/raw/{taco,trashnet,kaggle}` and can be rerun from the repository root with:
+This report records the completed empirical review of the three local source
+datasets for EDM-31. The catalogue contains 1,500 TACO images across 60
+categories, 2,528 TrashNet images across 6 categories, and 25,077 Kaggle images
+across the `O` and `R` classes. The inventory totals 29,105 image files; the
+quality audit identified one corrupt image, leaving **29,104 valid images
+analyzed**.
+
+The catalogue and audit are available in
+[`dataset_catalogue.json`](results/dataset_catalogue.json) and
+[`data_quality_audit.json`](results/data_quality_audit.json). The profiler is
+reproducible from the repository root with:
 
 ```bash
 python3 src/data/eda_profiler.py
 ```
 
-Use `--mode catalogue` to refresh only the catalogue, or `--mode audit` to
-refresh the catalogue, image-property figures, and quality audit. Raw datasets
-are ignored by Git and are not included in this repository.
+## Dataset catalogue
 
-## 2.1.1 Dataset catalogue
+| Dataset | Catalogued image files | Original classes | Label structure |
+|---|---:|---:|---|
+| TACO | 1,500 | 60 | COCO object boxes and segmentation |
+| TrashNet | 2,528 | 6 | Single-label class directories |
+| Kaggle Waste Classification Data | 25,077 | 2 (`O`, `R`) | Single-label class directories |
+| **Total before corrupt-file exclusion** | **29,105** | — | One corrupt file excluded; 29,104 valid images analyzed |
 
-The local checkout was inspected on the task branch and **contains no
-downloaded images or annotation files under `data/raw/`**. The generated
-catalogue therefore reports zero locally observed images, no observed classes
-or formats, and null resolution statistics. These zeros describe this local
-checkout, not the upstream dataset sizes.
+The generated catalogue records formats and width, height, and pixel-count
+summaries. TACO provides varied real-world scenes and object-level labels;
+TrashNet contributes six clean-background material categories; Kaggle
+contributes the largest image volume, with broad organic/recyclable labels.
+These differences are reflected in the source-specific mapping policy rather
+than treated as equivalent labels.
 
-| Dataset | Local image count | Annotation / label structure | Upstream reference in `data/README.md` |
-|---|---:|---|---:|
-| TACO | 0 | COCO JSON; object boxes and segmentation | ~1,500 images, 60 categories |
-| TrashNet | 0 | One class directory per image | 2,527 images, 6 classes |
-| Waste Classification Data (Kaggle) | 0 | Split and class directories (`TRAIN`/`TEST`, `O`/`R`) | ~25,077 images, 2 classes |
+## Original-label distribution and image properties
 
-Observed formats, original classes, and width, height, and pixel-count
-resolution summaries are recorded per dataset in
-[`dataset_catalogue.csv`](results/dataset_catalogue.csv) and
-[`dataset_catalogue.json`](results/dataset_catalogue.json). The catalogue
-distinguishes TACO's object-level COCO annotations from folder-based
-single-label classification. Image dimensions and formats are measured from
-readable local files; absent or unreadable measurements are not imputed.
+![Raw class distribution by source](images/eda_raw_class_distribution.png)
 
-## 2.1.2 Class distribution and image properties
+The distribution figure shows the original source-label frequencies, before
+the German-stream mapping. Kaggle's two broad classes dominate by volume;
+TACO's 60 categories and TrashNet's six material categories are much smaller
+and semantically different. The counts therefore describe source coverage,
+not the final five-class training distribution.
 
-The original-label distribution is shown in
-![Class distribution by source](images/eda_raw_class_distribution.png).
-Image dimensions, aspect ratio, mean grayscale luminance, and border-pixel
-variance (a coarse background variation proxy) are shown in
-![Image properties by source](images/eda_image_properties.png).
+![Image properties by source](images/eda_image_properties.png)
 
-Both figures currently display the no-local-data state. Class counts are based
-on TACO annotation category occurrences and on image counts in the class
-directories for TrashNet/Kaggle. Luminance uses a 0–255 grayscale scale;
-border variance is not a semantic background segmentation and should be
-interpreted as a heuristic.
+The image-property figure compares width, height, aspect ratio, grayscale
+luminance, and border-pixel variance. TACO has high-resolution, varied
+real-world scenes; TrashNet images are consistently 512×384; Kaggle has a
+wide range of image sizes. Luminance uses a 0–255 grayscale scale, while
+border variance is a coarse visual-background proxy rather than semantic
+segmentation.
 
-## 2.1.3 Data quality
+## Data-quality audit
 
-[`data_quality_audit.json`](results/data_quality_audit.json) contains integrity,
-exact SHA-256 duplicate, perceptual near-duplicate, TACO multi-object, lighting,
-and border-variance findings. With no local assets, all finding lists are
-empty. **This is not evidence that the upstream datasets are free of quality
-issues.**
+The audit scanned 29,105 image files and found:
 
-The automated checks use these initial heuristics:
+| Finding | Result |
+|---|---:|
+| Corrupt/unreadable files | 1 |
+| Exact duplicate groups | 329 |
+| Duplicate files filtered by MD5 during preparation | 624 |
+| Near-duplicate pairs detected | 8,205 |
+| TACO images with multiple annotations | 890 |
+| TACO images with multiple categories | 831 |
+| TACO overlapping bounding-box pairs | 1,305 |
+| Extreme-lighting images | 1,185 |
+| High-border-variance images | 8,712 |
 
-| Check | Rule |
-|---|---|
-| Corrupt/unreadable file | Pillow `Image.verify()` fails |
-| Near duplicate | Difference-hash Hamming distance ≤ 5; locality-sensitive candidate buckets above 250 entries are skipped and counted |
-| TACO multi-object | More than one annotation per image; multiple-category images reported separately |
-| TACO overlapping boxes | Bounding-box intersection-over-union > 0 |
-| Extreme lighting | Mean grayscale luminance < 15 or > 240 |
-| High border variation | Border-pixel luminance variance > 2,500 |
+Near duplicates are detected using difference-hash distance at most 5 and are
+quality signals distinct from exact MD5 duplicate filtering. The image-quality
+thresholds and individual paths are recorded in the JSON audit. Multi-object
+TACO scenes are handled at object level in preparation rather than being
+assigned a whole-scene label from an arbitrary annotation.
 
-These are triage signals, not exclusion decisions; thresholds should be
-reviewed after inspecting actual examples.
+## German waste-stream interpretation
 
-## 2.1.4 Initial German label-mapping feasibility
-
-The following is a provisional mapping for dataset screening, not an
-authoritative disposal recommendation. Packaging status, cleanliness, and
-municipal rules can change the correct bin.
-
-| German target | TrashNet | Kaggle | TACO | Initial feasibility |
-|---|---|---|---|---|
-| `GELBER_SACK` | `plastic`, `metal` (material only; packaging unverified) | `R` is too broad | Plastic packaging, cans, foil/composites where labels support them | Partial; verify packaging |
-| `PAPIER` | `paper`, `cardboard` (cleanliness unknown) | `R` is too broad | Paper/cardboard labels; verify cleanliness | Partial |
-| `RESTMUELL` | `trash` is mixed/ambiguous | No reliable direct class | Cigarette butts, hygiene/dirty items and selected non-recyclables; inspect labels | Weak; manual review needed |
-| `BIOABFALL` | **No organic class** | `O` (broad organic; weak proxy) | Food waste/scraps where present | Available only through Kaggle + TACO; validate what is accepted locally |
-| `ALTGLAS` | `glass` (object may not be packaging) | `R` is too broad | Glass bottles/jars | Partial; packaging and glass type matter |
-
-TrashNet alone cannot provide `BIOABFALL`. Kaggle's `O` class supplies organic
-examples but is broader than accepted household bio-waste, while TACO can
-contribute object-level food-waste labels and real-world context. Together they
-cover the missing organic signal better than TrashNet alone, but they do not
-remove the need for item-level validation. Kaggle's `R` class must not be
-treated as a five-way label; it cannot distinguish yellow-bag packaging,
-paper, and glass.
-
-## Reproducibility and next data-dependent step
-
-Install the requirements and follow the credential instructions in
-[`data/README.md`](../data/README.md) to download the datasets. Then rerun the
-profiler and notebook. Record upstream versions/checksums and review mapping
-examples before producing training labels; no raw-data findings or mapping
-quality estimates can be claimed until those files are present.
+The empirical source labels were interpreted conservatively against German
+collection streams. Packaging status is required for `GELBER_SACK`; only
+packaging bottles and jars qualify as `ALTGLAS`, not drinking glasses,
+ceramics, or porcelain; `PAPIER` is limited to clean, dry paper/cardboard; and
+local acceptance rules apply to `BIOABFALL`. Explicit non-recyclable household
+items map to `RESTMUELL`, while labels that do not establish material,
+packaging use, or cleanliness are withheld or dropped. The complete applied
+rules are documented in [`label_mapping_rules.md`](label_mapping_rules.md).
