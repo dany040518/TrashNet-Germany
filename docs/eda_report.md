@@ -32,15 +32,38 @@ contributes the largest image volume, with broad organic/recyclable labels.
 These differences are reflected in the source-specific mapping policy rather
 than treated as equivalent labels.
 
-## Original-label distribution and image properties
+## Original-label distribution: before and after visualization correction
 
-![Raw class distribution by source](images/eda_raw_class_distribution.png)
+**Antes — original v1.0.0 figure**
 
-The distribution figure shows the original source-label frequencies, before
-the German-stream mapping. Kaggle's two broad classes dominate by volume;
-TACO's 60 categories and TrashNet's six material categories are much smaller
-and semantically different. The counts therefore describe source coverage,
-not the final five-class training distribution.
+![Raw Class Distribution v1.0.0](archive/v1_0_0_strict_mapping/images/eda_raw_class_distribution.png)
+
+**Después — corrected active figure**
+
+![Raw Class Distribution v1.1.0](images/eda_raw_class_distribution.png)
+
+Both charts show original source-label frequencies before German-stream
+mapping. Kaggle's two broad classes dominate by volume; TACO's 60 categories
+and TrashNet's six material categories are smaller and semantically
+different. The values describe source coverage, not the final five-class
+training distribution.
+
+## Iterative visualization error detection and correction
+
+The v1.0.0 review found that 100%-stacked bars normalized every source to the
+same total height, distorting the real differences in source volume and
+removing a meaningful absolute-count scale from a zero baseline. Diagonal
+`rotation=45` labels reduced readability; cropped margins clipped labels,
+and overlapping legends obscured plotted values.
+
+The active visualizations follow
+[`visualization_guidelines.md`](visualization_guidelines.md) and Edward
+Tufte's emphasis on a high data-ink ratio: five-bin comparisons use 2×2
+vertical *Small Multiples*, an explicit `Number of Images` Y-axis, a zero
+baseline, and horizontal bin labels. The 60 TACO categories use horizontal
+bars ordered from most to fewest so their names remain horizontal. The
+German-bin palette uses `BIOABFALL` `#6D4C41`, `GELBER_SACK` `#EAB308`,
+`PAPIER` `#1D4ED8`, `ALTGLAS` `#15803D`, and `RESTMUELL` `#374151`.
 
 ![Image properties by source](images/eda_image_properties.png)
 

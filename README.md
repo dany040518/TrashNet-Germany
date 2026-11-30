@@ -21,6 +21,19 @@ pairwise **MD5 leakage check passed**. The active class imbalance ratio is
 61.72. Training-only class weights are calculated from the verified training
 split.
 
+### Iterative mapping and visualization correction
+
+The v1.0.0 audit found exact-name mismatches between generic TACO mapping
+labels and COCO categories, plus overly restrictive TrashNet exclusions.
+Version 1.1.0 maps all 60 TACO category names and all six TrashNet labels as
+documented proxies: the merged dataset grew from 15,016 to 17,189 images,
+`ALTGLAS` from 72 to 522, and `GELBER_SACK` from 372 to 1,969; the imbalance
+ratio fell from 186.9× to 61.7×. The
+[visualization guidelines](docs/visualization_guidelines.md) document the
+Tufte-inspired corrections and German-bin color palette.
+
+![Final v1.1.0 post-mapping distribution](docs/images/post_mapping_class_distribution.png)
+
 The v1.0.0 strict mapping and its 15,016-image results are preserved in
 [`data/archive/v1_0_0_strict_mapping/`](data/archive/v1_0_0_strict_mapping/)
 and [`docs/archive/v1_0_0_strict_mapping/`](docs/archive/v1_0_0_strict_mapping/).

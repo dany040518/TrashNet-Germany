@@ -21,8 +21,6 @@ and 13,452 Kaggle.
 
 *Shares are independently rounded to two decimal places.
 
-![Active v1.1.0 post-mapping class distribution](images/post_mapping_class_distribution.png)
-
 The imbalance ratio is `N_max / N_min = 13,454 / 218 = 61.72`. `BIOABFALL`
 remains the largest class, almost entirely from Kaggle's broad `O` category.
 The reduced ratio relative to v1.0.0 results from the additional
@@ -56,7 +54,23 @@ to mean 1 over the five classes.
 Weights compensate for the observed training frequencies; they cannot correct
 the semantic noise introduced by broad material-level source labels.
 
-## Archived v1.0.0 vs. active v1.1.0
+## Iterative Error Detection & Mapping Evolution (v1.0.0 → v1.1.0)
+
+The audit of v1.0.0 identified two technical causes behind under-coverage:
+
+1. **TACO category-name mismatch:** v1.0.0 used generic configured names
+   (`Can`, `Plastic bottle`, `Paper`, `Cardboard`) that did not match the exact
+   COCO names in `annotations.json` (`Drink can`, `Clear plastic bottle`,
+   `Normal paper`, `Corrugated carton`, among others). The mapping's
+   default-`DROP` behavior sent more than 2,600 valid annotations to `DROP`.
+   Version 1.1.0 now defines all 60 exact TACO category names and their
+   actions.
+2. **Overly restrictive TrashNet policy:** v1.0.0 assigned `AMBIGUOUS` to
+   `glass`, `plastic`, and `metal`. Consequently `ALTGLAS` had only 72 images
+   overall and 11 in test, with an overall imbalance ratio of 186.9×.
+   Version 1.1.0 maps these three material categories to
+   `ALTGLAS`/`GELBER_SACK` as explicit dataset proxies, while retaining the
+   inference-time `UNSURE` gate for non-container glass.
 
 | Metric | v1.0.0 archived | v1.1.0 active |
 |---|---:|---:|
@@ -67,8 +81,34 @@ the semantic noise introduced by broad material-level source labels.
 | `RESTMUELL` | 163 (1.09%) | 218 (1.27%) |
 | **Merged total** | **15,016** | **17,189** |
 | **Imbalance ratio** | **186.90** | **61.72** |
+| `ALTGLAS` test images | 11 | 78 |
 | Train / validation / test | 10,510 / 2,254 / 2,252 | 12,032 / 2,579 / 2,578 |
 
-The v1.0.0 values are preserved in
-[`data/archive/v1_0_0_strict_mapping/`](../data/archive/v1_0_0_strict_mapping/).
-The active v1.1.0 figures above use only files in `data/processed/`.
+### Before and after: post-mapping distributions
+
+**Antes — v1.0.0 strict mapping**
+
+![Post-Mapping Distribution v1.0.0](archive/v1_0_0_strict_mapping/images/post_mapping_class_distribution.png)
+
+**Después — v1.1.0 expanded mapping**
+
+![Post-Mapping Distribution v1.1.0](images/post_mapping_class_distribution.png)
+
+### Visualization errors corrected
+
+The earlier 100%-stacked charts normalized each source to the same height,
+hiding the real difference in image volumes and losing an absolute count axis
+with a zero baseline. Diagonal `rotation=45` labels were difficult to scan;
+cropped margins cut off labels, and legends overlapped the data. The active
+figures follow the [visualization guidelines](visualization_guidelines.md):
+Edward Tufte-inspired 2×2 vertical *Small Multiples* use an explicit
+`Number of Images` Y-axis, zero baseline, and horizontal labels for the five
+German bins. The 60 TACO categories use descending horizontal bars so long
+names remain horizontal. The five-bin palette is semantically aligned with
+German recycling colors: `BIOABFALL` `#6D4C41`, `GELBER_SACK` `#EAB308`,
+`PAPIER` `#1D4ED8`, `ALTGLAS` `#15803D`, and `RESTMUELL` `#374151`.
+
+The v1.0.0 manifests and figures are preserved in
+[`data/archive/v1_0_0_strict_mapping/`](../data/archive/v1_0_0_strict_mapping/)
+and [`docs/archive/v1_0_0_strict_mapping/`](archive/v1_0_0_strict_mapping/);
+the active v1.1.0 metrics use `data/processed/` and `docs/images/`.

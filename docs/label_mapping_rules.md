@@ -41,13 +41,28 @@ universal disposal guarantee. German yellow collection is principally for
 packaging; container-glass collection excludes drinking glasses, crystal,
 ceramics, and porcelain; and local rules govern bio-waste acceptance.
 
-## v1.0.0 archived vs. v1.1.0 active
+## Iterative Error Detection & Mapping Evolution (v1.0.0 → v1.1.0)
 
 The archived policy and outputs remain preserved under
 [`docs/archive/v1_0_0_strict_mapping/`](archive/v1_0_0_strict_mapping/) and
 [`data/archive/v1_0_0_strict_mapping/`](../data/archive/v1_0_0_strict_mapping/).
 The following comparison uses the archived and active mapping configurations
 and manifests:
+
+The v1.0.0 audit exposed two concrete limitations:
+
+1. **TACO COCO category-name mismatch.** The mapping used generic names such
+   as `Can`, `Plastic bottle`, `Paper`, and `Cardboard`, while COCO
+   `annotations.json` uses names such as `Drink can`, `Clear plastic bottle`,
+   `Normal paper`, and `Corrugated carton`. Since unmatched labels defaulted
+   to `DROP`, more than 2,600 valid annotations were incorrectly excluded.
+   Version 1.1.0 explicitly configures all 60 exact COCO category names.
+2. **Overly restrictive TrashNet exclusions.** Version 1.0.0 marked
+   `glass`, `plastic`, and `metal` as `AMBIGUOUS`. This left `ALTGLAS` with
+   only 72 images overall (11 in test) and contributed to an extreme
+   `186.9×` imbalance ratio. Version 1.1.0 maps these classes to
+   `ALTGLAS`/`GELBER_SACK` using explicit material-level proxy conditions;
+   inference retains an `UNSURE` gate for non-container glass.
 
 | Measure | v1.0.0 strict (archived) | v1.1.0 expanded (active) | Change |
 |---|---:|---:|---:|
@@ -58,6 +73,10 @@ and manifests:
 | Mapped images, TrashNet | 890 | 2,304 | +1,414 |
 | Mapped images, Kaggle | 13,452 | 13,452 | 0 |
 | **Merged manifest total** | **15,016** | **17,189** | **+2,173 (+14.47%)** |
+| `ALTGLAS` images | 72 | 522 | +450 |
+| `GELBER_SACK` images | 372 | 1,969 | +1,597 |
+| `ALTGLAS` test images | 11 | 78 | +67 |
+| Imbalance ratio | 186.9× | 61.7× | −125.2 ratio points (67.0%) |
 
 Methodologically, v1.0.0 mapped only clearly identified packaging/material
 categories, retained paper/cardboard from TrashNet, and treated its glass,
