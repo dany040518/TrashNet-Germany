@@ -13,16 +13,24 @@
 
 ## Completed data preparation
 
-The completed data pipeline maps **15,016** unambiguous images from TACO
-(674), TrashNet (890), and Kaggle (13,452) to the five German waste streams.
-The stratified manifests contain 10,510 training, 2,254 validation, and 2,252
-test images; **MD5 leakage check: passed**. Training-only oversampling and
-augmentation produce 13,780 training images, while validation and test remain
-unchanged. See the [EDA report](docs/eda_report.md),
-[label-mapping rules](docs/label_mapping_rules.md),
-[imbalance report](docs/imbalance_report.md), and
-[data-preparation pipeline](docs/data_preparation_pipeline.md) for audited
-details and technical rationale.
+The active [`config/label_mapping.json`](config/label_mapping.json) is
+**v1.1.0** and maps 17,189 images to the five German waste streams: TACO
+(1,433), TrashNet (2,304), and Kaggle (13,452). The stratified manifests
+contain 12,032 training, 2,579 validation, and 2,578 test images; the
+pairwise **MD5 leakage check passed**. The active class imbalance ratio is
+61.72. Training-only class weights are calculated from the verified training
+split.
+
+The v1.0.0 strict mapping and its 15,016-image results are preserved in
+[`data/archive/v1_0_0_strict_mapping/`](data/archive/v1_0_0_strict_mapping/)
+and [`docs/archive/v1_0_0_strict_mapping/`](docs/archive/v1_0_0_strict_mapping/).
+Version 1.1.0 explicitly covers all 60 TACO COCO categories and maps all six
+TrashNet labels using source-label proxies; the resulting coverage and
+methodological tradeoffs are documented in the
+[mapping rules](docs/label_mapping_rules.md) and
+[imbalance report](docs/imbalance_report.md). See the
+[data-preparation pipeline](docs/data_preparation_pipeline.md) for commands
+and split details.
 
 Run the pipeline from the repository root after installing `requirements.txt`
 and preparing source data according to [`data/README.md`](data/README.md):

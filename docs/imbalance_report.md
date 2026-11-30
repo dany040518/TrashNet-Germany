@@ -1,48 +1,74 @@
-# Post-mapping class distribution and imbalance
+# Active v1.1.0 class distribution and imbalance
 
-Generated from `data/processed/merged_manifest.csv` by `python3 src/data/analyze_imbalance.py`.
-Mapping decisions are defined in [`label_mapping_rules.md`](label_mapping_rules.md); only `MAP` labels enter this manifest.
+The active statistics below are computed from
+[`data/processed/merged_manifest.csv`](../data/processed/merged_manifest.csv)
+and the split manifests. The mapping methodology and archived comparison are
+documented in [`label_mapping_rules.md`](label_mapping_rules.md).
 
-## Distribution
+## Mapped distribution
 
-Total mapped images: **17189**. The IR is defined as `N_max / N_min` over the five target classes; it is undefined when `N_min = 0`.
+The active manifest contains **17,189 images**: 1,433 TACO, 2,304 TrashNet,
+and 13,452 Kaggle.
 
-| German class | Count | Share (%) | TACO | TrashNet | Kaggle |
+| German class | Count | Share | TACO | TrashNet | Kaggle |
 |---|---:|---:|---:|---:|---:|
-| `GELBER_SACK` | 1969 | 11.46 | 1152 | 817 | 0 |
-| `PAPIER` | 1026 | 5.97 | 136 | 890 | 0 |
-| `RESTMUELL` | 218 | 1.27 | 86 | 132 | 0 |
-| `BIOABFALL` | 13454 | 78.27 | 2 | 0 | 13452 |
-| `ALTGLAS` | 522 | 3.04 | 57 | 465 | 0 |
+| `BIOABFALL` | 13,454 | 78.27% | 2 | 0 | 13,452 |
+| `GELBER_SACK` | 1,969 | 11.46% | 1,152 | 817 | 0 |
+| `PAPIER` | 1,026 | 5.97% | 136 | 890 | 0 |
+| `ALTGLAS` | 522 | 3.04% | 57 | 465 | 0 |
+| `RESTMUELL` | 218 | 1.27% | 86 | 132 | 0 |
+| **Total** | **17,189** | **100.01%*** | **1,433** | **2,304** | **13,452** |
 
-Source totals: TACO **1433**, TrashNet **2304**, Kaggle **13452**.
+*Shares are independently rounded to two decimal places.
 
-![Post-mapping German class distribution](images/post_mapping_class_distribution.png)
+![Active v1.1.0 post-mapping class distribution](images/post_mapping_class_distribution.png)
 
-## Imbalance diagnosis
+The imbalance ratio is `N_max / N_min = 13,454 / 218 = 61.72`. `BIOABFALL`
+remains the largest class, almost entirely from Kaggle's broad `O` category.
+The reduced ratio relative to v1.0.0 results from the additional
+TACO/TrashNet labels in v1.1.0, especially packaging and TrashNet residual
+proxies; it does not remove source-label limitations.
 
-- **Imbalance ratio:** 61.716
-- **BIOABFALL:** 13454 records (78.27%); 100.00% of the largest class count.
-- **Assessment:** All five classes have examples. The largest-to-smallest class count ratio is 61.716; assess per-source and per-group splits before choosing a training-only mitigation target.
+## Split manifests and training weights
 
-A zero count is a data-coverage gap, not a valid basis for a finite IR. Class weights cannot create missing visual examples. Any oversampling or augmentation must be applied only after a leakage-safe train/validation/test split and only to training records; see the mitigation section added by `src/data/imbalance_mitigation.py`.
+The stratified split counts are:
 
-<!-- IMBALANCE MITIGATION START -->
+| Manifest | Rows | `GELBER_SACK` | `PAPIER` | `RESTMUELL` | `BIOABFALL` | `ALTGLAS` |
+|---|---:|---:|---:|---:|---:|---:|
+| Train | 12,032 | 1,378 | 718 | 152 | 9,418 | 366 |
+| Validation | 2,579 | 296 | 154 | 33 | 2,018 | 78 |
+| Test | 2,578 | 295 | 154 | 33 | 2,018 | 78 |
+| **Total** | **17,189** | **1,969** | **1,026** | **218** | **13,454** | **522** |
 
-## Mitigation: weights and train-only augmentation
+The active `class_weights.json` is version `1.1.0` and uses only the verified
+12,032-row training manifest. Inverse-frequency weights use
+`N / (K × N_c)`; effective-number weights use beta `0.999` and are normalized
+to mean 1 over the five classes.
 
-Class-weight formulas and machine-readable values are in `data/processed/class_weights.json`.
-
-| Class | Train/manifest count | Inverse-frequency weight | Effective-number weight |
+| Class | Train count | Inverse-frequency weight | Effective-number weight |
 |---|---:|---:|---:|
-| `GELBER_SACK` | 1378 | 1.746299 | 0.456601 |
-| `PAPIER` | 718 | 3.351532 | 0.666564 |
-| `RESTMUELL` | 152 | 15.831579 | 2.421227 |
-| `BIOABFALL` | 9418 | 0.255511 | 0.341607 |
-| `ALTGLAS` | 366 | 6.574863 | 1.114001 |
+| `GELBER_SACK` | 1,378 | 1.7462989840 | 0.4566012906 |
+| `PAPIER` | 718 | 3.3515320334 | 0.6665637495 |
+| `RESTMUELL` | 152 | 15.8315789474 | 2.4212270710 |
+| `BIOABFALL` | 9,418 | 0.2555107241 | 0.3416071812 |
+| `ALTGLAS` | 366 | 6.5748633880 | 1.1140007077 |
 
+Weights compensate for the observed training frequencies; they cannot correct
+the semantic noise introduced by broad material-level source labels.
 
-Training-only input: `data/processed/train_manifest.csv` (verified `split=train`). Requested target was `ceil(largest_train_class × 0.500)`, capped so each original contributes at most 3 augmented variants. Generated 7039 variants; final training counts: `{"GELBER_SACK": 4709, "PAPIER": 2872, "RESTMUELL": 608, "BIOABFALL": 9418, "ALTGLAS": 1464}`. Classes with no seed examples: `[]`.
+## Archived v1.0.0 vs. active v1.1.0
 
-Effective-number weighting uses `E_n = (1 - beta^n) / (1 - beta)` and raw weight `(1 - beta) / (1 - beta^n)` with beta `0.999000`; weights are normalized to mean 1 over classes with samples. Inverse-frequency weights use `N / (K × N_c)`. A class with zero examples receives no weight (`null`); acquire/review examples rather than fabricating a class by duplication. Weights are marked train-only only when calculated from the verified training manifest. If calculated from the unsplit merged manifest, they are provisional and must be recomputed after splitting. The augmentation output, when generated, is a separate `train_augmented_manifest.csv`; image variants use deterministic flips, small rotations, brightness, contrast, or color changes, with no change to validation/test data.
-<!-- IMBALANCE MITIGATION END -->
+| Metric | v1.0.0 archived | v1.1.0 active |
+|---|---:|---:|
+| `BIOABFALL` | 13,457 (89.62%) | 13,454 (78.27%) |
+| `GELBER_SACK` | 372 (2.48%) | 1,969 (11.46%) |
+| `PAPIER` | 952 (6.34%) | 1,026 (5.97%) |
+| `ALTGLAS` | 72 (0.48%) | 522 (3.04%) |
+| `RESTMUELL` | 163 (1.09%) | 218 (1.27%) |
+| **Merged total** | **15,016** | **17,189** |
+| **Imbalance ratio** | **186.90** | **61.72** |
+| Train / validation / test | 10,510 / 2,254 / 2,252 | 12,032 / 2,579 / 2,578 |
+
+The v1.0.0 values are preserved in
+[`data/archive/v1_0_0_strict_mapping/`](../data/archive/v1_0_0_strict_mapping/).
+The active v1.1.0 figures above use only files in `data/processed/`.

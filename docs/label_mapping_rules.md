@@ -1,70 +1,82 @@
-# Applied label-mapping rules for the five German waste streams
+# Active label mapping: v1.1.0
 
-The completed mapping is version `1.0.0` in
-[`config/label_mapping.json`](../config/label_mapping.json). The target classes
-are `GELBER_SACK`, `PAPIER`, `RESTMUELL`, `BIOABFALL`, and `ALTGLAS`. Only
-entries with action `MAP` enter the merged manifest. `AMBIGUOUS` entries are
-withheld because the source label does not establish a reliable German
-collection stream; `DROP` entries do not represent one of the five target
-classes. Unknown labels default to `DROP`.
+The active mapping is version `1.1.0` in
+[`config/label_mapping.json`](../config/label_mapping.json). Its TACO keys are
+the exact 60 category names in the COCO catalogue; its TrashNet rules cover all
+six class-directory labels. The target classes remain `GELBER_SACK`,
+`PAPIER`, `RESTMUELL`, `BIOABFALL`, and `ALTGLAS`. `MAP` entries enter the
+merged manifest, `AMBIGUOUS` entries are withheld, and `DROP` entries are
+excluded. Unknown labels default to `DROP`.
 
-## Mapping applied from the configuration
+## TACO COCO categories
 
-| Source | Original label(s) | Action and German target | Applied interpretation |
-|---|---|---|---|
-| TACO | `Aluminium foil`, `Aluminium blister pack`, `Can`, `Plastic bottle`, `Plastic container`, `Plastic film`, `Plastic bag - wrapper`, `Plastic lid` | `MAP → GELBER_SACK` | Empty packaging and packaging components only; deposit guarantees and non-packaging material are not inferred. |
-| TACO | `Paper`, `Paper bag`, `Cardboard`, `Corrugated carton`, `Toilet tube` | `MAP → PAPIER` | Clean, dry paper/paperboard; coated or soiled items are not inferred to be recyclable paper. |
-| TACO | `Glass bottle`, `Glass jar` | `MAP → ALTGLAS` | Empty packaging bottles/jars only. |
-| TACO | `Food waste` | `MAP → BIOABFALL` | Food scraps, subject to local bio-waste collection rules. |
-| TACO | `Cigarette butt`, `Cigarette`, `Tissues`, `Diaper`, `Ceramic`, `Porcelain` | `MAP → RESTMUELL` | Explicit residual/hygiene waste or small household ceramics/porcelain, not packaging glass. |
-| TACO | `Bottle`, `Bottle cap`, `Blister pack`, `Paper cup`, `Pizza box`, `Broken glass`, `Garbage bag`, `Scrap metal` | `AMBIGUOUS` | The material, packaging use, cleanliness, or applicable glass type is not established by the label. |
-| TACO | `Unlabeled litter`, `Other`, `Plastic utensils`, `Battery`, `Electronic device`, `Shoe`, `Socks` | `DROP` | Unidentifiable/catch-all items, non-packaging plastic, or separate collection streams outside these five classes. |
-| TrashNet | `paper`, `cardboard` | `MAP → PAPIER` | Provisional material mapping; visibly soiled and composite items are excluded. |
-| TrashNet | `glass`, `plastic`, `metal` | `AMBIGUOUS` | Material alone does not establish packaging use or packaging-glass suitability. |
-| TrashNet | `trash` | `DROP` | Mixed catch-all class has no single defensible stream. |
-| Kaggle | `O` | `MAP → BIOABFALL` | Broad organic label used as weak-proxy supervision; it does not guarantee local household-bin acceptance. |
-| Kaggle | `R` | `DROP` | “Recyclable” does not distinguish yellow-bag packaging, paper, and glass. |
+| Action / target | Exact category names | Interpretation |
+|---|---|---|
+| `MAP → GELBER_SACK` (32) | `Aluminium blister pack`; `Aluminium foil`; `Carded blister pack`; `Clear plastic bottle`; `Crisp packet`; `Disposable food container`; `Disposable plastic cup`; `Drink can`; `Drink carton`; `Foam cup`; `Foam food container`; `Food Can`; `Meal carton`; `Metal bottle cap`; `Metal lid`; `Other plastic`; `Other plastic bottle`; `Other plastic container`; `Other plastic cup`; `Other plastic wrapper`; `Plastic bottle cap`; `Plastic film`; `Plastic lid`; `Plastic straw`; `Plastified paper bag`; `Polypropylene bag`; `Pop tab`; `Single-use carrier bag`; `Six pack rings`; `Spread tub`; `Squeezable tube`; `Styrofoam piece` | Packaging and packaging components, including composite beverage cartons; non-packaging objects are not assigned to this stream. |
+| `MAP → PAPIER` (9) | `Corrugated carton`; `Egg carton`; `Magazine paper`; `Normal paper`; `Other carton`; `Paper bag`; `Paper straw`; `Toilet tube`; `Wrapping paper` | Paper and clean paperboard. |
+| `MAP → ALTGLAS` (2) | `Glass bottle`; `Glass jar` | Empty container-glass packaging. |
+| `MAP → BIOABFALL` (1) | `Food waste` | Organic food scraps; local acceptance rules apply. |
+| `MAP → RESTMUELL` (8) | `Cigarette`; `Garbage bag`; `Glass cup`; `Plastic glooves`; `Plastic utensils`; `Rope & strings`; `Tissues`; `Tupperware` | Residual, hygiene, or durable non-packaging household items. A drinking glass is not container glass. |
+| `AMBIGUOUS` (3) | `Broken glass`; `Paper cup`; `Pizza box` | The image label does not resolve glass type, cup coating, or food contamination. |
+| `DROP` (5) | `Aerosol`; `Battery`; `Scrap metal`; `Shoe`; `Unlabeled litter` | Hazardous or separate collection, non-packaging scrap, textile, or unidentified material outside the five classes. |
 
-These are conservative image-label rules, not a universal disposal guarantee.
-Germany's yellow bag/bin is principally for packaging; packaging-glass
-collection does not include drinking glasses, crystal, ceramics, or porcelain;
-paper recycling depends on cleanliness; and bio-waste acceptance varies by
-municipality. These distinctions prevent visually similar but legally
-different materials from receiving the same target label.
+These groups account for all 60 names in the active TACO configuration.
+Category spellings, actions, and conditions are defined by the JSON
+configuration.
 
-## Preparation outcomes
+## TrashNet and Kaggle labels
 
-The preparation results retained **15,016 unambiguous mapped images**:
+| Source label | Action / target | Interpretation |
+|---|---|---|
+| TrashNet `paper`, `cardboard` | `MAP → PAPIER` | Clean paper and cardboard. |
+| TrashNet `glass` | `MAP → ALTGLAS` | Container-glass proxy for bottles/jars; drinking glass and ceramics are gated as `UNSURE` at inference. |
+| TrashNet `plastic`, `metal` | `MAP → GELBER_SACK` | Packaging proxies (plastic containers/bottles and metal cans); source labels do not establish packaging use for every item. |
+| TrashNet `trash` | `MAP → RESTMUELL` | General residual-waste proxy. |
+| Kaggle `O` | `MAP → BIOABFALL` | Broad organic kitchen/garden-waste supervision. |
+| Kaggle `R` | `DROP` | The broad recyclable super-class does not distinguish the target streams. |
 
-| Source | Retained images |
-|---|---:|
-| TACO | 674 |
-| TrashNet | 890 |
-| Kaggle | 13,452 |
-| **Total** | **15,016** |
+The active TrashNet rules make material-level class mappings that v1.0.0
+withheld as ambiguous or dropped. These are dataset-label proxies, not a
+universal disposal guarantee. German yellow collection is principally for
+packaging; container-glass collection excludes drinking glasses, crystal,
+ceramics, and porcelain; and local rules govern bio-waste acceptance.
 
-The processing record reports 1,652 ambiguous-label exclusions, 14,254
-drop-label exclusions, and 812 TACO images with no mapped annotation. These
-are source-label and TACO image-level filtering outcomes, respectively; they
-are not mutually exclusive partitions of the 29,104 valid source images.
-Exact duplicates are filtered separately during preparation.
+## v1.0.0 archived vs. v1.1.0 active
 
-## TACO multi-object photographs
+The archived policy and outputs remain preserved under
+[`docs/archive/v1_0_0_strict_mapping/`](archive/v1_0_0_strict_mapping/) and
+[`data/archive/v1_0_0_strict_mapping/`](../data/archive/v1_0_0_strict_mapping/).
+The following comparison uses the archived and active mapping configurations
+and manifests:
 
-TACO annotations are object-level. For each photograph, preparation considers
-only annotations whose categories have a `MAP` rule, selects the largest
-COCO bounding-box area, then breaks ties by ascending annotation ID and
-category name. The selected box is clipped to image bounds and stored as an
-object crop; `bbox_used` records the annotation box. The photograph is not
-assigned a whole-scene label, and an image without a mapped annotation is
-excluded. This yields one deterministic example per source image.
+| Measure | v1.0.0 strict (archived) | v1.1.0 expanded (active) | Change |
+|---|---:|---:|---:|
+| TACO categories explicitly configured | 37 of 60; unmapped names defaulted to `DROP` | 60 of 60 | +23 explicitly defined |
+| TACO mapped categories | 22 | 52 | +30 |
+| TrashNet mapped classes | 2 of 6 | 6 of 6 | +4 |
+| Mapped images, TACO | 674 | 1,433 | +759 |
+| Mapped images, TrashNet | 890 | 2,304 | +1,414 |
+| Mapped images, Kaggle | 13,452 | 13,452 | 0 |
+| **Merged manifest total** | **15,016** | **17,189** | **+2,173 (+14.47%)** |
 
-## German guidance references
+Methodologically, v1.0.0 mapped only clearly identified packaging/material
+categories, retained paper/cardboard from TrashNet, and treated its glass,
+plastic, and metal labels as ambiguous while dropping `trash`. Version 1.1.0
+maps all 60 TACO categories explicitly, expands packaging and residual
+categories, and maps all six TrashNet class labels using material-level
+proxies. Kaggle's `O` → `BIOABFALL` and `R` → `DROP` policy is unchanged.
+The expanded policy increases coverage but relies on broader source
+supervision; the source caveats above remain part of the active label
+interpretation.
+
+The active manifest contains 17,189 examples: 1,433 TACO, 2,304 TrashNet,
+and 13,452 Kaggle. Per-class active counts and split/weight results are in
+[`imbalance_report.md`](imbalance_report.md). TACO multi-object photographs
+use the largest mapped COCO bounding box, with annotation-ID and category
+tie-breaks; the clipped object crop is stored with `bbox_used` for auditability.
+
+## German guidance
 
 - [Umweltbundesamt: waste separation](https://www.umweltbundesamt.de/themen/abfall-ressourcen/abfallentsorgung/muelltrennung)
 - [Umweltbundesamt: waste glass](https://www.umweltbundesamt.de/themen/abfall-ressourcen/abfallwirtschaft/abfallarten/altglas)
 - [Umweltbundesamt: bio-waste](https://www.umweltbundesamt.de/themen/abfall-ressourcen/abfallwirtschaft/abfallarten/bioabfall)
-
-The configured mapping and source metadata remain auditable through the
-`source_dataset`, `original_label`, and mapping-version fields in the
-manifests.
