@@ -2,29 +2,29 @@
   "mapping_version": "1.0.0",
   "manifest_scope": "verified_training_manifest",
   "training_split_verified": true,
-  "total_samples": 0,
+  "total_samples": 10510,
   "num_classes": 5,
   "beta": 0.999,
   "counts": {
-    "GELBER_SACK": 0,
-    "PAPIER": 0,
-    "RESTMUELL": 0,
-    "BIOABFALL": 0,
-    "ALTGLAS": 0
+    "GELBER_SACK": 260,
+    "PAPIER": 666,
+    "RESTMUELL": 114,
+    "BIOABFALL": 9420,
+    "ALTGLAS": 50
   },
   "inverse_class_weights": {
-    "GELBER_SACK": null,
-    "PAPIER": null,
-    "RESTMUELL": null,
-    "BIOABFALL": null,
-    "ALTGLAS": null
+    "GELBER_SACK": 8.0846153846,
+    "PAPIER": 3.1561561562,
+    "RESTMUELL": 18.4385964912,
+    "BIOABFALL": 0.2231422505,
+    "ALTGLAS": 42.04
   },
   "effective_number_weights_normalized_mean_1": {
-    "GELBER_SACK": null,
-    "PAPIER": null,
-    "RESTMUELL": null,
-    "BIOABFALL": null,
-    "ALTGLAS": null
+    "GELBER_SACK": 0.5869219775,
+    "PAPIER": 0.2763784971,
+    "RESTMUELL": 1.2471478041,
+    "BIOABFALL": 0.1344445729,
+    "ALTGLAS": 2.7551071484
   },
   "formulas": {
     "inverse_class_weight": "N / (K * N_c)",
