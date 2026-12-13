@@ -11,6 +11,23 @@
 - Content: More than 25,000 photographic images divided into two main categories: organic waste and recyclable materials.
 - Project Application: Provides the large volume of data needed to reduce the risk of project failure due to insufficient or unsuitable data (not having enough data or not having the right data).
 
+## Baseline Pipeline
+The traditional-ML baseline (colour histograms + HOG features, then several
+classifiers) is documented in
+[docs/features_and_baselines.md](docs/features_and_baselines.md). Quick start:
+
+```bash
+python -m src.features.build_features \
+    --data-dir data/EDA/raw/trashnet/dataset-resized \
+    --output data/processed/trashnet_features.npz
+python -m src.models.train_baselines \
+    --features data/processed/trashnet_features.npz \
+    --reports-dir reports
+```
+
+If Smart App Control blocks scikit-learn's compiled extensions, use the
+OpenCV fallback described in that document.
+
 ## Branching Strategy
 
 - `main`: stable, reviewed project baseline.
