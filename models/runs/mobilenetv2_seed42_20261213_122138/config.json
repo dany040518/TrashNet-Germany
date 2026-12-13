@@ -1,0 +1,38 @@
+{
+  "run_id": "mobilenetv2_seed42_20261213_122138",
+  "created_utc": "2026-12-13T12:21:38.794767+00:00",
+  "git_commit": "c29e392",
+  "monitor_metric": "val_macro_f1",
+  "classes": [
+    "GELBER_SACK",
+    "PAPIER",
+    "RESTMUELL",
+    "BIOABFALL",
+    "ALTGLAS"
+  ],
+  "architecture": "mobilenet_v2",
+  "pretrained": true,
+  "device": "cuda",
+  "seed": 42,
+  "epochs": 8,
+  "warmup_epochs": 2,
+  "batch_size": 32,
+  "lr_head": 0.001,
+  "lr_finetune": 0.0001,
+  "weight_decay": 0.0001,
+  "dropout": 0.25,
+  "unfreeze_blocks": 4,
+  "weight_strategy": "effective_number",
+  "class_weights": [
+    0.456601,
+    0.666564,
+    2.421227,
+    0.341607,
+    1.114001
+  ],
+  "train_manifest": "train_augmented_manifest.csv",
+  "train_samples": 19071,
+  "val_samples": 2579,
+  "test_samples": 2578,
+  "augment_on_the_fly": false
+}
