@@ -1,0 +1,26 @@
+{
+  "checkpoint": "models/runs/mobilenetv2_seed42_20261213_122138/best_model.pt",
+  "device": "cuda",
+  "samples_benchmarked": 100,
+  "confidence_threshold": 0.7,
+  "margin_threshold": 0.15,
+  "latency_ms": {
+    "mean": 7.32,
+    "median_p50": 6.58,
+    "p95": 9.15,
+    "p99": 24.27,
+    "min": 5.53,
+    "max": 24.7
+  },
+  "targets_ms": {
+    "architecture_budget_total": 500.0,
+    "ux_requirement_max": 1000.0,
+    "meets_architecture_budget_p95": true,
+    "meets_ux_requirement_p95": true
+  },
+  "sample_quality_summary": {
+    "raw_top1_accuracy_on_subset": 0.97,
+    "unsure_routed_count": 1,
+    "unsure_routed_rate": 0.01
+  }
+}

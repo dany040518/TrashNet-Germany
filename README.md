@@ -70,3 +70,10 @@ grid:
 Use commit messages in the format `EDM-<id> <imperative description>` (for example, `EDM-19 1.1.4 Configure Jira board and Definition of Done`) so commits are associated with the corresponding Jira issue. Do not put a colon after the issue key.
 
 The Jira Scrum board workflow is `To Do` → `In Progress` → `Done`. A ticket can move to `Done` only after its development activity is visible in Jira and its Pull Request targeting `dev` has been reviewed and approved on GitHub. See the [Jira board governance and Definition of Done](docs/definition_of_done.md).
+
+---
+
+## Sprint 4 Modeling, Inference & IoT LED Integration (EDM-71 to EDM-75)
+
+- **Training & Experiment Tracking (`EDM-71`, `EDM-72`):** `python3 src/models/train_cnn.py --epochs 8 --batch-size 32 --num-workers 2` (logs runs under `models/runs/`).
+- **Inference, LED Simulation & Latency (`EDM-73`, `EDM-74`, `EDM-75`):** `python3 src/models/predict.py --demo-samples 5 --benchmark --benchmark-samples 100` (dual-gate fallback `confidence >= 0.70` and `margin >= 0.15` -> `UNSURE`, p95 latency = `9.15 ms` vs. `500 ms` target in `docs/results/latency_benchmark.json`).
