@@ -90,3 +90,16 @@ The active v1.1.0 class distribution, split counts, and weights are in
 [`imbalance_report.md`](imbalance_report.md). Archived v1.0.0 metrics remain
 available in the archive and are compared there and in
 [`label_mapping_rules.md`](label_mapping_rules.md).
+
+---
+
+## PyTorch DataLoader & Unit Tests (`EDM-52`)
+
+The training-ready PyTorch pipeline is implemented in `src/data/dataloader.py` and verified by `tests/test_dataloader.py`:
+
+* **Canonical class order (`config/label_mapping.json`):** `0: GELBER_SACK`, `1: PAPIER`, `2: RESTMUELL`, `3: BIOABFALL`, `4: ALTGLAS`.
+* **Tensor contract:** `(B, 3, 224, 224)` `torch.float32` (ImageNet-normalized RGB) and `(B,)` `torch.int64` targets.
+* **Leakage & augmentation guards:** `WasteDataset` enforces `split` consistency, forbids stochastic augmentation on `val`/`test`, and aligns `class_weights.json` (`effective_number` or `inverse`) as a `torch.FloatTensor`.
+* **Run unit and manifest integration tests:**
+  ```bash
+  python3 -m pytest -v tests/test_dataloader.py

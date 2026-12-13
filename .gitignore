@@ -63,3 +63,6 @@ data/processed/*
 .cache/
 wandb/
 mlruns/
+
+# Pytest cache
+.pytest_cache/
