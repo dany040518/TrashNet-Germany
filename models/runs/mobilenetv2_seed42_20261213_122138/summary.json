@@ -1,0 +1,34 @@
+{
+  "run_id": "mobilenetv2_seed42_20261213_122138",
+  "best_epoch": 6,
+  "monitor_metric": "val_macro_f1",
+  "best_val_score": 0.838008,
+  "best_epoch_metrics": {
+    "epoch": 6,
+    "stage": "finetune",
+    "trainable_params": 1532485,
+    "lr": 2.5e-05,
+    "train_loss": 0.025883,
+    "train_acc": 0.994652,
+    "val_loss": 0.112294,
+    "val_acc": 0.967041,
+    "val_macro_f1": 0.838008,
+    "val_f1_GELBER_SACK": 0.877651,
+    "val_f1_PAPIER": 0.878378,
+    "val_f1_RESTMUELL": 0.606061,
+    "val_f1_BIOABFALL": 0.998018,
+    "val_f1_ALTGLAS": 0.829932,
+    "epoch_seconds": 79.09
+  },
+  "test_metrics": {
+    "loss": 0.095691,
+    "accuracy": 0.975175,
+    "macro_f1": 0.874628,
+    "f1_GELBER_SACK": 0.911814,
+    "f1_PAPIER": 0.90301,
+    "f1_RESTMUELL": 0.707692,
+    "f1_BIOABFALL": 0.999009,
+    "f1_ALTGLAS": 0.851613
+  },
+  "checkpoint_path": "/home/jovyan/DataMining/TrashNet-Germany/models/runs/mobilenetv2_seed42_20261213_122138/best_model.pt"
+}
