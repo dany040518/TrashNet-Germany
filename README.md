@@ -61,6 +61,32 @@ grid:
 
 ![Training-only augmentation examples](docs/images/augmentation_grid.png)
 
+## Model evaluation (EDM-93)
+
+The v1.1.0 dataset contains 17,189 images across five German waste streams.
+The stratified 70/15/15 split has 12,032 train, 2,579 validation, and 2,578
+test images; pairwise MD5 checks found no overlap. The dataset is imbalanced:
+BIOABFALL is 78.27% (13,454 images) and RESTMUELL is 1.27% (218 images).
+See the [split methodology](docs/data_preparation_pipeline.md) and
+[class distribution](docs/imbalance_report.md).
+
+The pretrained MobileNetV2 run (seed 42) achieved **0.8746 test Macro F1**
+and **97.52% test accuracy** on 2,578 images. RESTMUELL F1 was 0.7077
+(33 test images), versus BIOABFALL F1 of 0.9990 (2,018 test images).
+Training used 19,071 rows from the augmented training manifest; validation
+and test used the original held-out splits. See the
+[run summary](models/runs/mobilenetv2_seed42_20261213_122138/summary.json),
+[classification report](models/runs/mobilenetv2_seed42_20261213_122138/test_classification_report.json),
+and [confusion matrix](models/runs/mobilenetv2_seed42_20261213_122138/test_confusion_matrix.csv).
+These results do not establish superiority over a classical baseline; no
+comparable classical-baseline result is documented here.
+
+The IoT deliverable is minimal (report and offline LED demo only, not a
+hardware deployment). The recorded CUDA benchmark p95 is 9.15 ms for 100
+samples; it does not by itself validate the full capture-to-LED latency
+target. See [`docs/results/latency_benchmark.json`](docs/results/latency_benchmark.json)
+and the [offline LED demo](docs/adr_002_hardware_simulation.md).
+
 ## Branching Strategy
 
 - `main`: stable, reviewed project baseline.
