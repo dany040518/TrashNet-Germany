@@ -29,21 +29,21 @@
 - **Hard domain cases (TACO crops):** In the inference demo (`src/models/predict.py`), cropped multi-object TACO samples (`RESTMUELL` and `ALTGLAS`) were misclassified as `GELBER_SACK` with high confidence, illustrating that small cluttered crops are harder than centered single-object photos.
 - **Operational safeguard:** Low-confidence or narrow-margin predictions are routed to `UNSURE` by the fallback policy rather than forcing an incorrect bin assignment.
 
-#### 4. Target Comparison & Statistical Sensitivity (EDM-84)
+#### 4. Target Comparison & Statistical Sensitivity
 * **Macro F1 vs. target:** `0.8746` test Macro F1 vs. `0.80` project target (**+0.0746**).
 * **Small-support caveat:** `RESTMUELL` has only `33` test samples (~1 shift ≈ 3.03% recall), so per-class recall on minority streams carries higher variance than `BIOABFALL` (`n = 2,018`).
 * **Dataset scope note:** Keep the leak-free catalog total (**17,189** images; `BIOABFALL` ~78.3%, `RESTMUELL` ~1.3%) distinct from augmented training manifest row counts used during `MobileNetV2` training.
 
-#### 5. Focused Error Breakdown & Baseline Parity (EDM-83 / EDM-85)
+#### 5. Focused Error Breakdown & Baseline Parity
 * **Baseline parity:** Include the classical ML baseline confusion matrix/metrics on the exact same `n = 2,578` test split once exported; do not backfill missing cells.
 * **Composite packaging:** Multi-material wrappers (e.g., foil/plastic laminates or paper-lined cartons) shift toward `GELBER_SACK` or `PAPIER`.
 * **Transparent plastic vs. glass:** Clear PET and `ALTGLAS` share specular highlights and bottle silhouettes, driving `ALTGLAS` ↔ `GELBER_SACK` confusion.
 * **Soiled/contaminated paper:** Grease or food residue reduces `PAPIER` recall and pushes borderline cases toward `GELBER_SACK` or `RESTMUELL`.
 
-#### 6. Visual Gallery Placeholder (EDM-86)
-* *Pending gallery artifact:* Link the annotated misclassification grid here once generated (prioritizing `PAPIER → GELBER_SACK`, `ALTGLAS → GELBER_SACK`, and `RESTMUELL → GELBER_SACK`).
+#### 6. Visual Gallery Placeholder
+![Misclassification gallery](images/error_gallery.png)
 
-#### 7. Prioritized Recommendations (EDM-87)
+#### 7. Prioritized Recommendations
 * **Data:** Collect additional `RESTMUELL` and `ALTGLAS` samples and audit cluttered/cropped `TACO` backgrounds.
 * **Calibration & fallback:** Tune confidence and top-2 margin thresholds for `UNSURE` routing on ambiguous/soiled items.
 * **Scope & hardware:** Keep edge/IoT claims tied to measured latency budgets and documented fallback behavior.
